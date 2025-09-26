@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Elección de Héroes</title>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+<body>
+
+    <nav class="browser-nav">
+        <a href="#" data-section="inicio" class="active">Inicio</a>
+        <a href="#" data-section="integrantes">Integrantes</a>
+        <a href="#" data-section="proyecto">Cómo se hizo el proyecto</a>
+    </nav>
+
+    <div class="page-content">
+        <section id="inicio" class="app-section active">
+            <h1 class="fade-in-title">
+                <span class="text-rojo">SPIDERMAN</span>
+                <span class="text-blanco"> VS </span>
+                <span class="text-gris">BATMAN</span>
+            </h1>
+            <h2 class="fade-in-subtitle">¿A QUIÉN ELIGES?</h2>
+    
+            <div class="characters-container">
+                <div class="character-card" id="spiderman">
+                    <img src="img/spiderman.jpeg" alt="Spiderman">
+                </div>
+                <div class="character-card" id="batman">
+                    <img src="img/batman.jpeg" alt="Batman">
+                </div>
+            </div>
+        </section>
+
+        <section id="spiderman-info" class="app-section">
+            <video class="background-video" autoplay loop muted playsinline>
+                <source src="video/LLUVIA.mp4" type="video/mp4">
+            </video>
+            <div class="info-content">
+                <img src="img/spiderman.jpeg" alt="Spiderman">
+                <div class="info-text">
+                    <h3>Spider-Man</h3>
+                    <p>Spider-Man, alter ego de Peter Parker, es un superhéroe huérfano que adquiere habilidades sobrehumanas tras ser mordido por una araña radiactiva. Con su lema "Un gran poder conlleva una gran responsabilidad", Peter se dedica a proteger la ciudad de Nueva York mientras lucha por equilibrar su vida de héroe con sus responsabilidades personales.</p>
+                </div>
+                <button class="back-button">Regresar</button>
+            </div>
+        </section>
+
+        <section id="batman-info" class="app-section">
+            <video class="background-video" autoplay loop muted playsinline>
+                <source src="video/LLUVIA.mp4" type="video/mp4">
+            </video>
+            <div class="info-content">
+                <img src="img/batman.jpeg" alt="Batman">
+                <div class="info-text">
+                    <h3>Batman</h3>
+                    <p>Bruce Wayne, el multimillonario filántropo, se convierte en Batman tras presenciar el asesinato de sus padres en su infancia. Sin superpoderes, utiliza su intelecto, destreza física y una vasta fortuna para convertirse en el símbolo de la justicia de Gotham City. Como el "Caballero de la Noche", infunde miedo en los criminales y protege a los inocentes.</p>
+                </div>
+                <button class="back-button">Regresar</button>
+            </div>
+        </section>
+
+        <section id="integrantes" class="app-section">
+            <div class="background-image" style="background-image: url('img/thunderstorm-city.jpg');"></div>
+            <h2>Integrantes del Proyecto</h2>
+            <p>
+                <ul>
+                    <li>Carlos Melara</li>
+                    <li>Maria Valladares</li>
+                    <li>Tomás Beltran</li>
+                    <li>Valeria Huezo</li>
+                    <li>Kilmar Audon</li>
+                    <li>Javier Escobar</li>
+                    <li>Christian Chachagua</li>
+                    <li>Gabriel Escobar</li>
+                    <li>Eduardo Hernandez</li>
+                    <li>Ingrid Sanchez</li>
+                </ul>
+            </p>
+        </section>
+
+<section id="proyecto" class="app-section">
+            <div class="background-image" style="background-image: url('img/terrifying-texture-cobweb.jpg');"></div>
+            <h2>Cómo se hizo el Proyecto</h2>
+            <p>
+        Nuestro proyecto lo desarrollamos en Unity, trabajando en un entorno 2D. Unity fue el núcleo donde armamos todo: desde importar los recursos gráficos hasta configurar las físicas y el sistema de animaciones.
+    </p> <p>
+        Para la programación usamos Visual Studio, que nos permitió escribir y depurar los scripts en C#. Ahí creamos toda la lógica de movimiento, detección de suelo, control de animaciones y el sistema de combos.
+    </p> <p>
+        Dentro de Unity, el trabajo se dividió en varias partes:
+        Animaciones: Creamos clips para cada acción del personaje y los conectamos en un Animator Controller. Usamos parámetros como velocidad, dirección y estados (en suelo, agachado, atacando) para que las transiciones fueran naturales.
+    </p> <img src="img/CPix.jpg" alt="Animaciones">
+     
+     <p>Códigos: En los scripts definimos cómo se mueve el personaje con teclas específicas, cómo salta, se agacha y cómo se activa cada animación. También implementamos la detección de suelo con Physics2D.OverlapCircle y el volteo del personaje según la dirección del movimiento.</p>
+     <img src="img/CC1.jpg" alt="Codigos">
+     <img src="img/CC2.jpg" alt="Codigos">
+
+     <p>Físicas y colliders: Configuramos el Rigidbody2D (sistema de físicas) para que respondiera a la gravedad y al impulso del salto. Ajustamos colliders para que el personaje detectara correctamente el suelo y las colisiones con otros objetos</p>
+     <img src="img/btpix.jpg" alt="colliders">
+
+     <p>Sistema de combos: Diseñamos un sistema modular que permite encadenar la secuencia de entradas del jugador ejemplo:</p>
+
+<div class="contenedor-imagenes-ataques">
+    <div class="ataque">
+        <img src="img/ataque1.jpg" alt="Ataque 1 Spiderman">
+        <p>Ataque 1</p>
+    </div>
+    <span class="simbolo-combo">+</span> <div class="ataque">
+        <img src="img/ataque2.jpg" alt="Ataque 2 Spiderman">
+        <p>Ataque 2</p>
+    </div>
+    <span class="simbolo-combo">+</span> <div class="ataque">
+        <img src="img/ataque3.jpg" alt="Ataque 3 Spiderman">
+        <p>Ataque 3</p>
+    </div>
+</div>
+
+<p>Y solo funcionara si el inicio del combo es con Ataque 1, si inicia con Ataque 2 o 3 se reinicia el combo.</p>
+    
+<p>
+    Este proyecto fue una combinación de recursos gráficos bien preparados, programación en el lenguaje C#, y configuración detallada dentro de Unity para que todo funcionara de forma coherente y escalable. El resultado es un personaje que se mueve, salta, se agacha y ataca con un sistema de combos listo para expandirse a un proyecto mas grande
+</p>
+
+</section>
+<script src="script.js"></script>
+</body>
+</html>

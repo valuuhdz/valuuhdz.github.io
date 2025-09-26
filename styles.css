@@ -1,0 +1,404 @@
+@font-face {
+    font-family: 'EvanstonTavern-1919Light';
+    src: url('fonts/EvanstonTavern-1919Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'EvanstonTavern-1919Medium';
+    src: url('fonts/EvanstonTavern-1919Medium.ttf') format('truetype');
+}
+
+:root {
+    --primary-color: #a51d2a;
+    --text-color-light: #e0eaf3;
+    --background-dark: #000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 70%);
+    color: var(--text-color-light);
+    font-family: 'EvanstonTavern-1919Medium', serif;
+    /* CAMBIO CLAVE: Eliminar overflow: hidden; */
+    min-height: 100vh; /* Asegura que al menos ocupe la altura de la ventana */
+}
+
+.page-content {
+    position: relative;
+    width: 100%;
+    /* CAMBIO CLAVE: Eliminar height: 100%; para que se ajuste al contenido */
+    padding-top: 80px; /* Espacio para la barra de navegación fija */
+}
+
+/* Barra de Navegación */
+.browser-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.9); /* Aumentar opacidad para mejor legibilidad al hacer scroll */
+    padding: 15px;
+    font-family: 'EvanstonTavern-1919Light', sans-serif;
+    /* Ajuste para que se vea por encima de todo */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.browser-nav a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin: 0 20px;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.browser-nav a:hover,
+.browser-nav a.active {
+    color: var(--primary-color);
+}
+
+/* Manejo de secciones separadas */
+.app-section {
+    /* CAMBIO CLAVE: Usar position: relative o eliminar la propiedad position */
+    position: relative; /* Cambiado de absolute */
+    width: 100%;
+    /* CAMBIO CLAVE: Usar min-height para asegurar visibilidad, pero permitir crecimiento */
+    min-height: 100vh; /* Ocupa al menos la altura de la ventana */
+    padding-top: 50px; /* Pequeño ajuste para evitar que el contenido toque el nav */
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.app-section.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Estilo para el video de fondo */
+.background-video {
+    position: fixed; /* CAMBIO CLAVE: Fijo para que se mantenga aunque la página haga scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.25);
+}
+
+/* Estilo para la imagen de fondo */
+.background-image {
+    position: fixed; /* CAMBIO CLAVE: Fijo para que se mantenga aunque la página haga scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    filter: brightness(0.3);
+}
+
+
+/* Contenido de la sección de inicio */
+#inicio {
+    /* Mantener 100vh solo en el inicio si quieres el efecto de pantalla completa */
+    height: 100vh; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 0; /* Ya tiene 100vh, no necesita padding superior extra */
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    z-index: 2;
+    text-shadow: none;
+}
+
+/* Colores para el título "SPIDERMAN VS BATMAN" */
+.text-rojo {
+    color: var(--primary-color);
+}
+
+.text-gris {
+    color: #b0c4de;
+}
+
+.text-blanco {
+    color: var(--text-color-light);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--text-color-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    z-index: 2;
+}
+
+.characters-container {
+    /* Si #inicio tiene height: 100vh, esto sigue funcionando bien */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Ahora es 100% de #inicio (que es 100vh) */
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    align-items: flex-end;
+    transition: transform 1s cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.character-card {
+    height: 100vh;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    cursor: pointer;
+    overflow: hidden;
+    pointer-events: auto;
+    transition: transform 1s cubic-bezier(0.65, 0.05, 0.36, 1), filter 0.5s ease;
+    position: relative;
+    opacity: 1;
+}
+
+.character-card img {
+    height: 100%;
+    width: auto;
+    min-width: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.2);
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+}
+
+.character-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1) contrast(1.1);
+}
+
+/* Animaciones de salida */
+.hide-spiderman { transform: translateX(-100vw) scale(0.9); }
+.hide-batman { transform: translateX(100vw) scale(0.9); }
+
+/* Animaciones de entrada desde los lados */
+@keyframes slideInFromLeft {
+    from { transform: translateX(-100vw); }
+    to { transform: translateX(0); }
+}
+
+@keyframes slideInFromRight {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(0); }
+}
+
+.return-from-left { animation: slideInFromLeft 1s ease-out forwards; }
+.return-from-right { animation: slideInFromRight 1s ease-out forwards; }
+
+/* Contenido dentro de las secciones de info */
+.info-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 800px;
+    text-align: center;
+    gap: 40px;
+    /* Añadir padding vertical para evitar que el contenido esté pegado al borde */
+    padding: 20px; 
+}
+
+.info-content img {
+    max-height: 40vh;
+    width: auto;
+    object-fit: contain;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 0 20px rgba(165, 29, 42, 0.8);
+}
+
+.info-text h3 {
+    font-size: 3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: none;
+}
+
+.info-text p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+.back-button {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+    font-family: 'EvanstonTavern-1919Light', sans-serif; /* Usar una fuente definida */
+    text-transform: uppercase;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover { background-color: #8f1925; }
+
+/* Asignación de colores y efectos */
+#spiderman-info h3,
+#spiderman-info p {
+    color: var(--primary-color);
+    text-shadow: none;
+}
+
+#batman-info h3,
+#batman-info p {
+    color: #b0c4de;
+    text-shadow: none;
+}
+
+/* El brillo de la imagen */
+#spiderman-info .info-content img {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color);
+}
+
+#batman-info .info-content img {
+    border-color: #b0c4de;
+    box-shadow: 0 0 5px #b0c4de, 0 0 10px #b0c4de;
+}
+
+.titulo {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background: #eee;
+  border: none;
+  padding: 0.5rem;
+  font-weight: bold;
+}
+
+/* Otras Secciones */
+#integrantes, #proyecto {
+    /* CAMBIO CLAVE: Asegurar que el padding funcione correctamente */
+    min-height: auto; /* Permitir que crezca más allá de 100vh */
+    flex-direction: column;
+    justify-content: flex-start; /* Alinear arriba para contenido largo */
+    align-items: center;
+    padding: 100px 20px 80px; /* Padding superior extra para el nav fijo */
+    text-align: center;
+}
+
+#integrantes h2, #proyecto h2 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+}
+
+#integrantes p, #proyecto p {
+    max-width: 800px;
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 20px; /* Añadir espacio entre párrafos */
+
+}
+
+img {
+    margin-bottom: 20px;
+}
+
+/*
+ * ESTILOS CSS PARA EL SISTEMA DE COMBOS
+ * Objetivo: Alinear todos los ataques y símbolos en una sola fila horizontal.
+ */
+
+.contenedor-imagenes-ataques {
+    /* 1. Habilitar Flexbox */
+    display: flex; 
+    
+    /* 2. Controlar el Espacio y Alineación */
+    /* Centra los elementos horizontalmente dentro del contenedor */
+    justify-content: center; 
+    /* Alinea todos los elementos verticalmente al centro de su línea */
+    align-items: center; 
+    /* Permite que los elementos se envuelvan a la siguiente línea si no caben (opcional) */
+    flex-wrap: wrap; 
+    
+    /* Opcional: Estilos de presentación */
+    background-color: #1a1a1a; /* Fondo oscuro */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilos para cada bloque de ataque (div class="ataque") */
+.ataque {
+    /* Asegura que el contenido (imagen y texto) se centre dentro del div del ataque */
+    display: flex;
+    flex-direction: column; /* Apila la imagen y el texto */
+    align-items: center; /* Centra el contenido verticalmente */
+    
+    /* Opcional: Estilos visuales para el ataque */
+    padding: 10px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    margin: 0 5px; /* Pequeño margen para separación adicional */
+    background-color: #2b2b2b;
+    transition: transform 0.2s; /* Efecto hover opcional */
+}
+
+/* Estilos para la imagen del ataque */
+.ataque img {
+    width: 60px; /* Tamaño del icono del ataque. ¡Ajusta según tus imágenes! */
+    height: 60px;
+    object-fit: contain; /* Asegura que la imagen se ajuste sin distorsionarse */
+    margin-bottom: 5px; /* Espacio entre la imagen y el texto */
+}
+
+/* Estilos para el texto del ataque (párrafo) */
+.ataque p {
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+    margin: 0; /* Elimina el margen por defecto del párrafo */
+    text-align: center;
+}
+
+/* Estilos para los símbolos de conexión (+, =>) */
+.simbolo-combo {
+    color: #ffcc00; /* Color brillante para los símbolos */
+    font-size: 2em; /* Tamaño grande para que destaquen */
+    font-weight: bold;
+    margin: 0 10px; /* Espacio a los lados del símbolo para separarlo de los ataques */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Asegura que el símbolo se alinea con el centro de los bloques de ataque */
+    line-height: 1; 
+}
+
+/* Opcional: Efecto al pasar el ratón (hover) */
+.ataque:hover {
+    transform: translateY(-5px); /* Pequeño levantamiento */
+    border-color: #ff0000; /* Resaltar el borde */
+}
